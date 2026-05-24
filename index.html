@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Branching Process - Var 11</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h2>Результати обчислень (Варіант 11)</h2>
+        <div id="results"></div>
+    </div>
+
+    <script>
+        // Запитуємо межі та крок
+        let startX = parseFloat(prompt("Введіть початкове значення x:", "-6"));
+        let endX = parseFloat(prompt("Введіть кінцеве значення x:", "6"));
+        let step = parseFloat(prompt("Введіть крок:", "2"));
+
+        let outputDiv = document.getElementById("results");
+        let html = "<ul>";
+
+        // Функція для варіанту 11
+        function calculateU(x) {
+            if (x < -3) {
+                return Math.sin(x) + Math.tan(x);
+            } 
+            else if (x >= -3 && x <= 4) {
+                return 2;
+            } 
+            else {
+                let value = x**3 - Math.cos(x);
+
+                // Перевірка на від’ємне підкореневе
+                if (value < 0) {
+                    return "Немає значення";
+                }
+
+                return Math.sqrt(value);
+            }
+        }
+
+        // Обчислення в циклі
+        for (let x = startX; x <= endX; x += step) {
+            let result = calculateU(x);
+
+            if (typeof result === "number") {
+                html += `<li>x = ${x}, U = ${result.toFixed(4)}</li>`;
+            } else {
+                html += `<li>x = ${x}, U = ${result}</li>`;
+            }
+        }
+
+        html += "</ul>";
+        outputDiv.innerHTML = html;
+    </script>
+
+</body>
+</html>

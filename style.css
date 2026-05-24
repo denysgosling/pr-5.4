@@ -1,0 +1,41 @@
+/* Базові налаштування шрифту */
+body {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 16px;
+    margin: 20px;
+    background-color: #fcfcfc;
+}
+
+/* Контейнер для звіту */
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    padding: 20px 30px;
+    border: 1px solid #ddd;
+    box-shadow: 0px 0px 10px rgba(0,0,0,0.05);
+}
+
+/* Заголовок */
+h2 {
+    font-size: 20px;
+    color: #333;
+    border-bottom: 2px solid #007bb5;
+    padding-bottom: 10px;
+}
+
+/* Прибираємо стандартні крапки зі списку */
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+/* Оформлення кожного результату */
+li {
+    background-color: #f9f9f9;
+    margin-bottom: 8px;
+    padding: 10px;
+    border-left: 4px solid #007bb5;
+    font-family: monospace;
+    font-size: 15px;
+}
